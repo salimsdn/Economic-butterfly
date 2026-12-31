@@ -151,6 +151,8 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/
@@ -189,9 +191,8 @@ cython_debug/
 # PyCharm
 #   JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #   be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#   and can be added to the global gitignore or merged into this file.  For a more nuclear
-#   option (not recommended) you can uncomment the following to ignore the entire idea folder.
-# .idea/
+#   and can be added to the global gitignore or merged into this file.
+.idea/
 
 # Abstra
 #   Abstra is an AI-powered process automation framework.
@@ -202,9 +203,8 @@ cython_debug/
 # Visual Studio Code
 #   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore that
 #   can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#   and can be added to the global gitignore or merged into this file. However, if you prefer, you
-#   could uncomment the following to ignore the entire vscode folder
-# .vscode/
+#   and can be added to the global gitignore or merged into this file.
+.vscode/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
@@ -220,4 +220,9 @@ marimo/_lsp/
 __marimo__/
 
 # Streamlit
+.streamlit/credentials.toml
 .streamlit/secrets.toml
+
+# Operating system files
+.DS_Store
+Thumbs.db
