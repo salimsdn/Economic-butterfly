@@ -1,66 +1,74 @@
-# Economic Butterfly
+<div align="center">
+  <img src="assets/economic-butterfly.svg" alt="Economic Butterfly: two economic paths diverge after a small change" width="100%">
 
-I wanted to know whether a small economic decision can change a whole economy. So I build
-the same small economy twice, change one thing in the second, and compare them.
+  <h1>Economic Butterfly</h1>
+  <p><strong>Two identical economies. One small change. What happens next?</strong></p>
+  <p>
+    An interactive, agent-based macroeconomic simulation and a bite-sized economics course.
+  </p>
+  <p>
+    <a href="https://github.com/salimsdn/Economic-butterfly/actions/workflows/tests.yml"><img src="https://github.com/salimsdn/Economic-butterfly/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f6f68.svg" alt="MIT license"></a>
+    <img src="https://img.shields.io/badge/python-3.10%2B-3776ab.svg" alt="Python 3.10 or newer">
+  </p>
+</div>
 
-## What is inside
+## Explore the experiment
 
-- The simulation: two economies, one change, CSV download and an average over 20 seeds.
-- The course: economic aggregates, classical equilibrium and Keynesian equilibrium.
-- Three languages: English, French, Arabic.
+Start with two copies of the same small economy, using the same random seed. Choose a policy or economic shock for World B, set its size and start month, then compare the worlds over time.
 
-In the course section I only added what I studied in my first semester at the University
-of Béjaïa. The simulation is my own experiment and goes beyond it.
+![A diagram of two initially identical economies, a change applied to World B, and diverging outcomes](assets/two-worlds.svg)
 
-## Run
+The Streamlit app lets you explore GDP, unemployment, inflation, consumption, investment, public debt, the policy rate, and savings inequality. See when the worlds first separate, download the results as CSV, or compare average outcomes across 20 random seeds.
 
-    python -m pip install -r requirements.txt
-    python -m streamlit run app.py
-    python -m pytest
+> This is a teaching experiment, not an economic forecast. The model uses invented parameters, and a difference between two outcomes does not prove what caused it.
 
-## The model (one period = one month)
+## Get started
 
-- 300 households: work, pay 15% income tax, spend part of income plus 15% of savings,
-  and buy from the cheapest of 3 shops (next one if sold out). They spend less when unemployment or
-  the policy rate is high.
-- 15 firms: expected demand E = 0.7 E + 0.3 demand. Output = min(workers x productivity,
-  capacity). Price moves 1% up or down with inventories and stays above unit cost x 1.05.
-  They invest when E is high relative to
-  capacity; dearer loans raise that threshold.
-- Bank: lends up to 4 months of expected sales. Loan rate = policy rate + spread; the
-  spread rises when the bank loses capital.
-- Government: taxes, unemployment benefit (40% of the wage), purchases, debt.
-- Central bank: wanted rate = 2 + inflation + 0.5 (inflation - 2) - 0.5 (unemployment - 7),
-  approached gradually.
-- Trade: energy is imported; exports fall when prices rise.
-- Money only moves between accounts, and a test checks that none appears or vanishes.
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-## Limitations
+Open the local URL printed by Streamlit. Use the sidebar to choose a language, experiment settings, and either the **Simulation** or **Course** page. The course is available in English, French, and Arabic.
 
-I invented the parameters; none are estimated from data. One good, one bank, one wage,
-no separate investors, no exchange rate, no new firms. A defaulting firm has its unpaid
-amounts absorbed by the bank and carries on. The government can borrow without limit.
-The comparison table shows when variables separate, not what caused what. A single seed
-is one possible history, so try several before drawing a conclusion. Small changes such as
-one firm raising its price can push GDP either way. The interest rate and bank shocks
-have weak effects that can even raise GDP, which is a weakness of this version. In very
-long runs investment can stall and unemployment drift up, so the screen stops at 72 months.
+Run the tests with:
 
-## Files
+```bash
+python -m pytest
+```
 
-- `model.py`: agents, markets, institutions and the comparison
-- `app.py`: the Streamlit screen
-- `learn.py`, `formulas.py`: the course chapters and their formulas
-- `texts.py`: the translations
-- `test_model.py`: tests
+## Inside the model
 
-## Windows program (.exe)
+Each period represents one month. The simulation connects:
 
-On Windows with Python installed, double-click `build_exe.bat`. The program appears in
-`dist/`. It opens in the browser; close its black window to stop it.
+| Agents and institutions | What they do |
+| --- | --- |
+| 300 households | Work, receive wages or benefits, save, and shop among three firms |
+| 15 firms | Hire, produce, set prices, borrow, sell, and invest |
+| Bank | Lends to firms and adjusts its loan spread as its capital changes |
+| Government | Collects income tax, pays unemployment benefits, and purchases goods |
+| Central bank | Adjusts the policy rate in response to inflation and unemployment |
+| External sector | Supplies imported energy and buys exports |
 
-Or, on GitHub: Actions, "Build Windows program", "Run workflow", then download the file.
+Money transfers between accounts; a model test checks that the total does not appear or disappear. The course introduces economic aggregates, classical equilibrium, and Keynesian equilibrium. Its lessons reflect what I studied in my first semester at the University of Béjaïa; the simulation is my own experiment.
+
+## Important limitations
+
+The model has one good, one wage, one bank, and no exchange rate, separate investors, or new firms. Parameters are not estimated from real data. The government can borrow without limit, and a defaulting firm's unpaid amounts are absorbed by the bank. The comparison identifies when variables diverge, not cause and effect. Results can vary by seed, and some shocks have weak or counterintuitive effects. Simulations are capped at 72 months because investment can stall and unemployment drift upward in longer runs.
+
+## Windows executable
+
+On Windows with Python installed, double-click `build_exe.bat`; the executable is created in `dist/` and opens in your browser. To build it on GitHub, open **Actions → Build Windows program → Run workflow**, then download the generated artifact.
+
+## Project files
+
+- `app.py` — Streamlit simulation and course interface
+- `model.py` — agents, markets, institutions, and simulation
+- `learn.py`, `formulas.py` — course lessons and formulas
+- `texts.py` — English, French, and Arabic translations
+- `test_model.py`, `test_formulas.py` — model and formula tests
 
 ## License
 
-MIT: free to use, change and share, keeping the copyright notice.
+Released under the [MIT License](LICENSE).

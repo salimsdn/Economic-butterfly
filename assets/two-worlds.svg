@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Compare two economic worlds</title>
+  <desc id="desc">Two economies begin with the same conditions. A change is applied to World B, and their outcomes can diverge over time.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3f8f7"/>
+      <stop offset="1" stop-color="#edf2fb"/>
+    </linearGradient>
+    <linearGradient id="world-a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#667085"/>
+      <stop offset="1" stop-color="#3f526b"/>
+    </linearGradient>
+    <linearGradient id="world-b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#07806e"/>
+      <stop offset="1" stop-color="#3b82c4"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#8090a5"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="400" rx="24" fill="url(#background)"/>
+  <text x="58" y="58" fill="#172b3a" font-family="system-ui, sans-serif" font-size="24" font-weight="700">ONE ECONOMY, TWO POSSIBLE PATHS</text>
+  <text x="58" y="88" fill="#526477" font-family="system-ui, sans-serif" font-size="16">Same starting conditions and random seed; change just one thing in World B.</text>
+
+  <g font-family="system-ui, sans-serif">
+    <rect x="58" y="122" width="250" height="98" rx="18" fill="#fff" stroke="#d8e0e8" stroke-width="2"/>
+    <circle cx="92" cy="157" r="12" fill="#8de5d2"/>
+    <path d="M87 157h10M92 152v10" stroke="#147665" stroke-width="2" stroke-linecap="round"/>
+    <text x="116" y="163" fill="#172b3a" font-size="18" font-weight="700">Copy the economy</text>
+    <text x="82" y="193" fill="#526477" font-size="15">Start both worlds alike</text>
+
+    <path d="M328 171H382" fill="none" stroke="#8090a5" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="402" y="122" width="250" height="98" rx="18" fill="#fff" stroke="#d8e0e8" stroke-width="2"/>
+    <circle cx="436" cy="157" r="12" fill="#ffb86b"/>
+    <path d="M436 150v14M429 157h14" stroke="#9a4b20" stroke-width="2" stroke-linecap="round"/>
+    <text x="460" y="163" fill="#172b3a" font-size="18" font-weight="700">Change World B</text>
+    <text x="426" y="193" fill="#526477" font-size="15">Choose a shock or policy</text>
+
+    <path d="M672 171H726" fill="none" stroke="#8090a5" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="746" y="122" width="396" height="98" rx="18" fill="#fff" stroke="#d8e0e8" stroke-width="2"/>
+    <circle cx="780" cy="157" r="12" fill="#d9e6fa"/>
+    <path d="M774 162l5-6 4 3 6-8" fill="none" stroke="#4268a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="804" y="163" fill="#172b3a" font-size="18" font-weight="700">Compare what follows</text>
+    <text x="770" y="193" fill="#526477" font-size="15">Track outcomes month by month</text>
+  </g>
+
+  <rect x="58" y="252" width="1084" height="102" rx="16" fill="#fff" stroke="#d8e0e8" stroke-width="2"/>
+  <text x="82" y="281" fill="#526477" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1">ILLUSTRATIVE OUTCOMES</text>
+  <path d="M82 326H1116" fill="none" stroke="#e6ebf0" stroke-width="2"/>
+  <path d="M92 328C255 323 311 314 423 317S602 306 694 300 864 293 1106 272" fill="none" stroke="url(#world-b)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M92 328C255 323 311 314 423 317S602 306 694 311 864 328 1106 335" fill="none" stroke="url(#world-a)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="694" cy="300" r="6" fill="#07806e"/>
+  <circle cx="694" cy="311" r="6" fill="#3f526b"/>
+  <g font-family="system-ui, sans-serif" font-size="14" font-weight="600">
+    <circle cx="861" cy="279" r="5" fill="#07806e"/>
+    <text x="873" y="284" fill="#147665">World B</text>
+    <circle cx="966" cy="279" r="5" fill="#3f526b"/>
+    <text x="978" y="284" fill="#3f526b">World A</text>
+  </g>
+</svg>
